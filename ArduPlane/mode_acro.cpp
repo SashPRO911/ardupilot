@@ -3,6 +3,7 @@
 
 bool ModeAcro::_enter()
 {
+    gcs().send_text(MAV_SEVERITY_INFO, "ACRO mode enabled");
     acro_state.locked_roll = false;
     acro_state.locked_pitch = false;
     IGNORE_RETURN(ahrs.get_quaternion(acro_state.q));
